@@ -31,7 +31,7 @@ When you run `$ fab setup` to execute the Config, it does three major things:
 **Step 3**: In the Fleet file you set the number and size of the EC2 instances you want.
 
 **After these steps are complete, a number of things happen automatically**:
-* ECS puts Docker containers onto EC2 instances. Ideally, you have set the same parameters in your Config file and your Fleet file. If there is a mismatch and the Docker is larger than the instance it will not be placed. ECS will keep placing Dockers onto an instance until it is full, so if you accidentally create instances that are too large you may end up with more Dockers placed on it than intended. This is also why you may want multiple **ECS_CLUSTER**s so that ECS doesn't blindly place Dockers you intended for one job onto an instance you intended for another job.
+* ECS puts Docker containers onto EC2 instances. If there is a mismatch between your Docker's memory and/or CPU requirements and your requested instance size and the Docker is larger than the instance it will not be placed. ECS will keep placing Dockers onto an instance until it is full, so if you accidentally create instances that are too large you may end up with more Dockers placed on it than intended. This is also why you may want multiple **ECS_CLUSTER**s so that ECS doesn't blindly place Dockers you intended for one job onto an instance you intended for another job.
 * When a Docker container gets placed it gives the instance it's on its own name.
 * Once an instance has a name, the Docker gives it an alarm that tells it to reboot if it is sitting idle for 15 minutes.
 * The Docker hooks the instance up to the _perinstance logs in Cloudwatch.
@@ -46,11 +46,9 @@ This is an example of one possible instance configuration. This is one m4.16xlar
 
 It has 16 tasks (individual Docker containers).
 
-Each Docker container uses 10GB of hard disk space and is assigned 4 CPUs and 15 GB of RAM (which it does not share with other Docker containers).
+Each Docker container uses 10GB of hard disk space and is assigned 1 CPU and 15 GB of RAM (which it does not share with other Docker containers).
 
-Each container shares its individual resources among 4 copies of Fiji. Each copy of Fiji runs a pipeline on one "job", which can be anything from a single image to an entire 384 well plate or timelapse movie.
-
-You can optionally stagger the start time of these 4 copies of Fiji, ensuring that the most memory- or disk-intensive steps aren't happening simultaneously, decreasing the likelihood of a crash.
+Each copy of Fiji runs a pipeline on one "job", which can be anything from a single image to an entire 384 well plate or timelapse movie.
 
 Read more about this and other configurations in [[Step 1: Configuration|Step-1%3A--Configuration]].
 
@@ -58,8 +56,7 @@ Read more about this and other configurations in [[Step 1: Configuration|Step-1%
 
 To some degree, you determine the best configuration for your needs through trial and error.  
 * Looking at the resources Fiji uses on your local computer when it runs your images can give you a sense of roughly how much hard drive and memory space each image requires, which can help you determine your group size and what machines to use.  
-* Prices of different machine sizes fluctuate, so the choice of which type of machines to use in your spot fleet is best determined at the time you run it. How long a job takes to run and how quickly you need the data may also affect how much you're willing to bid for any given machine.
-* Running a few large Docker containers (as opposed to many small ones) increases the amount of memory all the copies of Fiji are sharing, decreasing the likelihood you'll run out of memory if you stagger your Fiji start times. However, you're also at a greater risk of running out of hard disk space.  
+* Prices of different machine sizes fluctuate, so the choice of which type of machines to use in your spot fleet is best determined at the time you run it. How long a job takes to run and how quickly you need the data may also affect how much you're willing to bid for any given machine. 
 
 Keep an eye on all of the logs the first few times you run any pipeline, and you'll get a sense of whether your resources are being utilized well or if you need to do more tweaking.
 
