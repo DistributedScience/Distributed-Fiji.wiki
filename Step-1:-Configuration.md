@@ -70,7 +70,6 @@ The Config settings for this example are:
 **TASKS_PER_MACHINE** = 16  (number of Dockers)  
 **EBS_VOL_SIZE** = 165   
 **MEMORY** = 15000          (MB for each Docker)  
-**DOCKER_BASE_SIZE** = 10   (HD for each Docker)  
 
 [[images/sample_DF_config_2.png|alt="Sample_Distributed-Fiji_Configuration_2"]]
 
@@ -80,4 +79,3 @@ The Config settings for this example are:
 **TASKS_PER_MACHINE** = 1   (number of Dockers)  
 **EBS_VOL_SIZE** = 22  
 **MEMORY** = 15000          (MB for each Docker)  
-**DOCKER_BASE_SIZE** = 20   (HD for each Docker)  
