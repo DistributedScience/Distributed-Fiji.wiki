@@ -1,8 +1,8 @@
 ## Overview
 
-Distributed-Fiji works by breaking your analysis into a series of smaller jobs based on the metadata and groupings you've specified in your pipeline.  The choice of how to group your images is largely dependent on the details of your experiment - for example, pipelines like cropping to an ROI that act on a single site at a time (particularly memory intensive pipelines), may be grouped on plate, well, and site so that each node only processes one site at a time while pipelines that require a larger group of images, such as stitching together a well, would need to be grouped based on plate and well.
+Distributed-Fiji works to run a Fiji script you've designed across many sets of images all in parallel. The specifics of your script will determine specifically how your larger image set is broken down- is your script designed to work on one site, one well, one movie, one plate? Each complete set of images required to run you script we refer to as one job.
 
-Once you've decided on a grouping, you're ready to start configuring your job file. Once your job file is configured, simply use `python run.py submitJob files/{YourJobFile}.json` to send all the jobs to the SQS queue [[specified in your config file|Step-1:-Configuration]].
+Once you've determined what groups of images you have to process, you're ready to start configuring your job file. Once your job file is configured, simply use `python run.py submitJob files/{YourJobFile}.json` to send all the jobs to the SQS queue [[specified in your config file|Step-1:-Configuration]].
 
 ***
 
@@ -14,4 +14,4 @@ Once you've decided on a grouping, you're ready to start configuring your job fi
     * batches.sh allows you to provide a list of all the individual metadata components (plates, columns, rows, etc); it then uses [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html) to create a formatted text file with all the possible combinations.  This approach is best when you have a large number of groups and the group structure is uniform.
 
       Example: for a 3-plate, 96-well experiment where one is grouping by Plate and Well, one would edit batches.sh to read:
-        `parallel echo '{\"Metadata\": \"Metadata_Plate={1},Metadata_Well={2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt`      
+        `parallel echo '{\"Metadata_Plate\":\"{1}\",\"Metadata_Well\":\"{2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt`      
