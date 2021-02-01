@@ -26,7 +26,7 @@ These are settings that will allow your instances to be configured correctly and
 * **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster.
 * **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
 * **MACHINE_TYPE:** The type of EC2 instances to use in your cluster.
-* **MACHINE_PRICE:** The price you will bid for the EC2 instances you use.
+* **MACHINE_PRICE:** The price you will bid for the EC2 instances you use. AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.  If your jobs complete quickly and/or you don't need the data immediately you can reduce your bid accordingly; jobs that may take many hours to finish or that you need results from immediately may justify a higher bid.
 * **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance (in GB).  The minimum allowed is 22.
 * **DOWNLOAD_FILES:** Default is 'False'.
 
