@@ -12,7 +12,7 @@ We've tried very hard to make Distributed-Fiji light and adaptable, but keeping 
 
 ## Changes that will require you to make your own Docker container
 
-* **Fiji version:** We try to keep Distributed-Fiji up to date with the latest stable release of Fiji, but in case you want to use your own Dockerized version of a different Fiji build you can edit the Dockerfile to call that Fiji Docker instead.
+* **Fiji version:** We ship the most recent fiji-open-jdk-8, but in case you want to use your own Dockerized version of a different Fiji build you can edit the Dockerfile to call that Fiji Docker instead.
 * **Alarm names or thresholds:** These can be modified in the run-worker script.  
 * **Frequency or types of information included in the per-instance logs:** These can be adjusted in the instance-monitor script.
-* **Log stream names or logging level:** These can be modified in the cp-worker script.
+* **Log stream names or logging level:** These can be modified in the fiji-worker script.
