@@ -24,17 +24,15 @@ Among the parameters you should/must update:
 
   * The KeyName used here should be the same used in your config file but **without** the `.pem` extension.
 
-* **ValidFrom and ValidTo:**  These should be set such that the current date is between them, and no more than 1 year apart.
-
 * **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances, and are both AWS region specific.  We use the Amazon ECS-Optimized Amazon Linux AMI; we have not yet tested the Linux 2 AMI.  If there is no template fleet file for your region, or the one here is too out-of-date, see below for instructions on configuring these options yourselves.
 If you have a good working configuration for a region that isn't represented or for a more up-to-date version of the AMI than we've had time to test, please feel free to create a pull request and we'll include it in the repo!
 
-* **TargetCapacity:**  The number of instances you want.  
-* **InstanceType:** The type of instances you want.
+You do NOT have to edit the following parameters- they will be set based on values from the config file (or the current date):
 
-    **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
-
-* **SpotPrice:** The maximum price per hour you're willing to pay for each instance.  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.  If your jobs complete quickly and/or you don't need the data immediately you can reduce your bid accordingly; jobs that may take many hours to finish or that you need results from immediately may justify a higher bid.
+* **ValidFrom and ValidTo**
+* **TargetCapacity**  
+* **InstanceType** 
+* **SpotPrice** 
 
 ## To run in a region where a spot fleet config isn't available or is out of date:
 
