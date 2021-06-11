@@ -20,7 +20,7 @@ Essentially all you need to run Distributed-Fiji is an AWS account and a termina
 
 The steps for actually running the Distributed-Fiji code are outlined in the [README](https://github.com/bethac07/Distributed-Fiji/blob/master/README.md), and details of the parameters you set in each step are on their respective Wiki pages ([Step 1: Config](https://github.com/bethac07/Distributed-Fiji/wiki/Step-1%3A--Configuration), [Step 2: Jobs](https://github.com/bethac07/Distributed-Fiji/wiki/Step-2%3A-Submit-jobs), [Step 3: Fleet](https://github.com/bethac07/Distributed-Fiji/wiki/Step-3%3A-Start-your-cluster)). We'll give an overview of what happens in AWS at each step here and explain what AWS does automatically once you have it set up.
 
-**Step 1**: In the Config file you set quite a number of specifics that are used by EC2, ECS, SQS, and in making Dockers.
+**Step 1**: In the Config file you set quite a number of specifics that are used by EC2, ECS, SQS, and in making Dockers. You also set the number and size of the EC2 instances you want
 When you execute the Config, it does three major things:
 * Creates task definitions. These are found in ECS. They define the configuration of the Dockers and include the settings you gave for **EXPECTED_NUMBER_FILES**, **MIN_FILE_SIZE_BYTES**, and **MEMORY**.
 * Makes a queue in SQS (it is empty at this point) and sets a dead-letter queue.
@@ -28,7 +28,7 @@ When you execute the Config, it does three major things:
 
 **Step 2**: In the Job file you set the location of your script, input, and output as well as list all of the individual tasks that you want run. When you submit the Job file it adds that list of tasks to the queue in SQS (which you made in the previous step).
 
-**Step 3**: In the Fleet file you set the number and size of the EC2 instances you want.
+**Step 3**: In the Fleet file you set information specific to your AWS account that allows for the creation of spot fleets.
 
 **After these steps are complete, a number of things happen automatically**:
 * ECS puts Docker containers onto EC2 instances. If there is a mismatch between your Docker's memory and/or CPU requirements and your requested instance size and the Docker is larger than the instance it will not be placed. ECS will keep placing Dockers onto an instance until it is full, so if you accidentally create instances that are too large you may end up with more Dockers placed on it than intended. This is also why you may want multiple **ECS_CLUSTER**s so that ECS doesn't blindly place Dockers you intended for one job onto an instance you intended for another job.
